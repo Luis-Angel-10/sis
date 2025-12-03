@@ -55,12 +55,14 @@ const markers = L.markerClusterGroup();
 map.addLayer(markers);
 
 const refs = new Map();
+
 function agregarMarcador(l) {
-  const marker = L.marker([l.lat, l.lng], { icon: trashIcon(colorPorTipo(l.tipo)) })
+  const marker = L.marker([l.lat, l.lng], {
+    icon: trashIcon(colorPorTipo(l.tipo))
+  })
     .bindPopup(`
       <strong>${l.nombre}</strong><br>
       ${l.descripcion}<br><br>
-
       <button onclick="abrirReporte('punto', ${l.id})"
       style="padding:6px 10px; background:#dc2626;color:white;border-radius:6px;cursor:pointer;">
         Reportar punto
@@ -72,6 +74,7 @@ function agregarMarcador(l) {
 }
 
 lugares.forEach(agregarMarcador);
+
 const camiones = [
   { id: "cam1", lat: 19.8179, lng: -97.3620 },
   { id: "cam2", lat: 19.8210, lng: -97.3580 },
@@ -84,7 +87,6 @@ function agregarCamiones() {
       .bindPopup(`
         🚛 <strong>Camión de basura</strong><br>
         Tiempo estimado: <b style="color:green">${Math.floor(Math.random()*10)+5} min</b><br><br>
-
         <button onclick="abrirReporte('camion', '${c.id}')"
         style="padding:6px 10px; background:#2563eb;color:white;border-radius:6px;cursor:pointer;">
           Reportar camión
@@ -93,7 +95,9 @@ function agregarCamiones() {
       .addTo(map);
   });
 }
+
 agregarCamiones();
+
 const list = document.getElementById("locationsList");
 
 function actualizarLista() {
@@ -104,7 +108,7 @@ function actualizarLista() {
     .filter(l => l.nombre.toLowerCase().includes(q))
     .forEach(l => {
       const item = document.createElement("div");
-      item.className = "item";
+      item.classList.add("item");
 
       item.innerHTML = `
         <img src="${trashIcon(colorPorTipo(l.tipo)).options.iconUrl}">
@@ -122,6 +126,7 @@ function actualizarLista() {
 
 actualizarLista();
 document.getElementById("search").addEventListener("input", actualizarLista);
+
 let reporteTipo = null;
 let reporteID = null;
 
@@ -131,25 +136,34 @@ function abrirReporte(tipo, id) {
 
   if (tipo === "punto") {
     const lugar = lugares.find(l => l.id === id);
-    document.getElementById("modalInfo").textContent = `Reporte del punto: ${lugar.nombre}`;
+    document.getElementById("modalInfo").textContent =
+      `Reporte del punto: ${lugar.nombre}`;
   } else {
-
+    document.getElementById("modalInfo").textContent =
+      `Reporte del camión ID: ${id}`;
   }
 
   document.getElementById("modalReporte").style.display = "flex";
 }
 
-document.getElementById("btnCerrarModal").onclick = () => {
-  document.getElementById("modalReporte").style.display = "none";
-};
+window.abrirReporte = abrirReporte;
+
+document.getElementById("btnCerrarModal").onclick = () =>
+  (document.getElementById("modalReporte").style.display = "none");
 
 document.getElementById("btnEnviarReporte").onclick = () => {
   const nombre = document.getElementById("reporteNombre").value;
   const texto = document.getElementById("reporteTexto").value;
 
-  if (!nombre || !texto) return alert("Faltan datos.");
+  if (!nombre || !texto)
+    return alert("Faltan datos.");
 
-  console.log("Reporte enviado:", { tipo: reporteTipo, id: reporteID, nombre, texto });
+  console.log("Reporte enviado:", {
+    tipo: reporteTipo,
+    id: reporteID,
+    nombre,
+    texto
+  });
 
   alert("¡Reporte enviado!");
 
@@ -157,4 +171,3 @@ document.getElementById("btnEnviarReporte").onclick = () => {
   document.getElementById("reporteNombre").value = "";
   document.getElementById("reporteTexto").value = "";
 };
-
