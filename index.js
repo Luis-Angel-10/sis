@@ -139,8 +139,6 @@ function abrirReporte(tipo, id) {
     document.getElementById("modalInfo").textContent =
       `Reporte del punto: ${lugar.nombre}`;
   } else {
-    document.getElementById("modalInfo").textContent =
-      `Reporte del camión ID: ${id}`;
   }
 
   document.getElementById("modalReporte").style.display = "flex";
