@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <title>Ryuu Green</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+
+    <link rel="stylesheet" href="index.css" />
+</head>
+
+<body>
+    <div class="app">
+
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1>RyuuGreen</h1>
+                <img src="ryuu green.jpeg" alt="Logo de la empresa" class="logo-img">
+            </div>
+
+            <div>
+                <label><strong>Buscar</strong></label>
+                <input id="search" placeholder="Ej. Calle, parque…" />
+            </div>
+
+            <div class="controls">
+                <button id="btnLocate">Mi ubicación</button>
+                <button id="btnAdd" class="ghost">Calendario</button>
+            </div>
+
+            <p class="info">Presiona “Calendario" y visualizarás los días de recolección</p>
+
+            <div id="locationsList" class="list"></div>
+        </aside>
+
+        <main id="map"></main>
+    </div>
+
+    <div id="modalReporte" class="modal">
+        <div class="modal-content">
+            <h2>Enviar reporte</h2>
+
+            <p id="modalInfo"></p>
+
+            <label>Tu nombre:</label>
+            <input type="text" id="reporteNombre" placeholder="Escribe tu nombre">
+
+            <label>Reporte:</label>
+            <textarea id="reporteTexto" placeholder="Describe el problema"></textarea>
+
+            <button id="btnEnviarReporte">Enviar reporte</button>
+            <button id="btnCerrarModal" class="cerrar">Cerrar</button>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+    <script src="index.js"></script>
+</body>
+
+</html>
